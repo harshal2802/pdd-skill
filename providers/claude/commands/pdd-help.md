@@ -1,6 +1,10 @@
+---
+description: "Show the available workflows, when to use them, and the typical sequence."
+---
+
 # PDD Help
 
-> **Version**: v1.4.0-3-gf83deb4
+> **Version**: 1.5.0
 
 Quick reference for all PDD commands, workflow order, and usage guidance.
 
@@ -37,28 +41,30 @@ Show the full quick reference below.
 
 | Command | What it does |
 |---|---|
-| `/project:pdd-help` | Show the available workflows, when to use them, and the typical sequence. |
-| `/project:pdd-scaffold` | Set up a new PDD project with folders, context stubs, and starter guidance. |
-| `/project:pdd-init` | Add PDD structure to an existing repository and infer a starting context. |
-| `/project:pdd-status` | Check what PDD artifacts exist, what is stale, and what to do next. |
+| `/pdd-help` | Show the available workflows, when to use them, and the typical sequence. |
+| `/pdd-scaffold` | Set up a new PDD project with folders, context stubs, and starter guidance. |
+| `/pdd-init` | Add PDD structure to an existing repository and infer a starting context. |
+| `/pdd-status` | Check what PDD artifacts exist, what is stale, and what to do next. |
 
 **Building features**
 
 | Command | What it does |
 |---|---|
-| `/project:pdd-context` | Write or update the persistent project context files that future prompts depend on. |
-| `/project:pdd-research` | Explore the problem space, evaluate options, and decide what to build. |
-| `/project:pdd-plan` | Break a feature into phases and decide the prompt chain strategy before coding. |
-| `/project:pdd-prompts` | Generate focused feature prompts and place them in the right PDD folder. |
-| `/project:pdd-update` | Diagnose and improve a prompt that is producing weak or incorrect output. |
+| `/pdd-context` | Write or update the persistent project context files that future prompts depend on. |
+| `/pdd-research` | Explore the problem space, evaluate options, and decide what to build. |
+| `/pdd-plan` | Break a feature into phases and decide the prompt chain strategy before coding. |
+| `/pdd-prompts` | Generate focused feature prompts and place them in the right PDD folder. |
+| `/pdd-update` | Diagnose and improve a prompt that is producing weak or incorrect output. |
 
 **Quality**
 
 | Command | What it does |
 |---|---|
-| `/project:pdd-review` | Verify and review AI-generated output before it is committed. |
-| `/project:pdd-eval` | Track prompt quality over time with repeatable evaluation criteria. |
+| `/pdd-review` | Verify and review AI-generated output before it is committed. |
+| `/pdd-eval` | Track prompt quality over time with repeatable evaluation criteria. |
 <!-- GENERATED:claude-help-command-groups:end -->
+
+When PDD is installed as a plugin, Claude Code namespaces these commands: `/pdd-help` becomes `/pdd-skill:pdd-help`, and so on.
 
 ### "What should I use?"
 

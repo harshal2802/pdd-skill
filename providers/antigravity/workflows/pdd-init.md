@@ -1,7 +1,5 @@
 # Initialize PDD in an Existing Project
 
-This is the Antigravity adapter for the shared `Init` workflow in `core/workflows/init.md`. Keep shared workflow behavior aligned there; this file exists to preserve Antigravity-specific `/pdd-*` command wording.
-
 ## Purpose
 
 Add PDD structure to an existing repository without pretending the project is starting fresh.

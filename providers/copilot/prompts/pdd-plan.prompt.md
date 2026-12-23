@@ -5,8 +5,6 @@ description: "Create an implementation plan before writing PDD prompts"
 
 # Plan Before Prompting
 
-This is the Copilot adapter for the shared `Plan` workflow in `core/workflows/plan.md`. Keep shared workflow behavior aligned there; this file exists to preserve Copilot-specific frontmatter, `#file:` references, and `/pdd-*` command wording.
-
 ## Purpose
 
 Break a feature into phases and decide the prompt-chain strategy before generating implementation prompts.

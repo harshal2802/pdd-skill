@@ -5,8 +5,6 @@ description: "Run prompt evaluations, track pass/fail results, and level up eval
 
 # Run Prompt Evaluations
 
-This is the Copilot adapter for the shared `Eval` workflow in `core/workflows/eval.md`. Keep shared workflow behavior aligned there; this file exists to preserve Copilot-specific frontmatter, `#file:` references, and `/pdd-*` command wording.
-
 ## Purpose
 
 Track prompt quality over time with explicit criteria instead of relying on memory or one successful run.

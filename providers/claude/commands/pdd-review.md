@@ -1,8 +1,12 @@
+---
+description: "Verify and review AI-generated output before it is committed."
+---
+
 # Review AI-Generated Output
 
-This is the Claude adapter for the shared `Review` workflow in `core/workflows/review.md`. Keep shared workflow behavior aligned there; this file exists to preserve Claude-specific command wording and `$ARGUMENTS` handling.
-
 **User input**: $ARGUMENTS
+
+Project-type reference files are in `${CLAUDE_PLUGIN_ROOT}/core/references/`. If that folder does not exist (a manual install is not given the plugin path), read the same files from `core/references/` in the cloned pdd-skill repo, by default `.claude/skills/pdd-skill/core/references/`.
 
 ## Purpose
 
@@ -98,11 +102,11 @@ Structure the review like this:
 ## Edge Cases
 
 - **Mostly good**: say so clearly and recommend commit after any small fixes
-- **Fundamentally wrong**: name the root cause and route to `/project:pdd-update`
+- **Fundamentally wrong**: name the root cause and route to `pdd-update`
 - **Very large output**: focus on the highest-risk areas and explicitly note what was not reviewed
 - **User disagrees**: explain once, stay concrete, and let them decide
 - **First review of a new prompt**: suggest capturing an eval checklist in `pdd/evals/`
 
 ## Default Next Step
 
-If issues are found, iterate on code or prompts. If the output is solid, commit it and consider `/project:pdd-eval`.
+If issues are found, iterate on code or prompts. If the output is solid, commit it and consider `pdd-eval`.

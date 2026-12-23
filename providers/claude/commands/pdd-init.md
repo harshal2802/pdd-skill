@@ -1,6 +1,8 @@
-# Initialize PDD in an Existing Project
+---
+description: "Add PDD structure to an existing repository and infer a starting context."
+---
 
-This is the Claude adapter for the shared `Init` workflow in `core/workflows/init.md`. Keep shared workflow behavior aligned there; this file exists to preserve Claude-specific command wording and `$ARGUMENTS` handling.
+# Initialize PDD in an Existing Project
 
 **User input**: $ARGUMENTS
 
@@ -8,7 +10,7 @@ This is the Claude adapter for the shared `Init` workflow in `core/workflows/ini
 
 Add PDD structure to an existing repository without pretending the project is starting fresh.
 
-Init should preserve reality. It adds the PDD layer to an existing codebase, detects what already exists, and hands off into `/project:pdd-context` with a truthful starting point.
+Init should preserve reality. It adds the PDD layer to an existing codebase, detects what already exists, and hands off into `pdd-context` with a truthful starting point.
 
 ## Use When
 
@@ -31,7 +33,7 @@ Check for signs of an established codebase:
 - dependency manifests
 - existing build or lint configuration
 
-If the directory looks empty or brand new, route to `/project:pdd-scaffold` instead.
+If the directory looks empty or brand new, route to `pdd-scaffold` instead.
 
 ## Step 2: Guard Against Overwrite
 
@@ -103,4 +105,4 @@ Ask the user to confirm what is correct and what needs adjustment before moving 
 
 ## Default Next Step
 
-Move to `/project:pdd-context` and write what is true today, not what the team hopes to build later.
+Move to `pdd-context` and write what is true today, not what the team hopes to build later.

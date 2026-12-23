@@ -215,7 +215,7 @@ For each new feature: write a prompt in `pdd/prompts/features/<area>/`, run it, 
 
 ## Integrating Into an Existing Project
 
-Retrofitting PDD is trickier, but very doable if you resist doing it all at once. The **Init** workflow (`/project:pdd-init` in Claude Code, `/pdd-init` in Copilot) automates the first step — it scans your existing project, detects the tech stack, conventions, and source layout, then creates the `pdd/` structure without touching your code.
+Retrofitting PDD is trickier, but very doable if you resist doing it all at once. The **Init** workflow (`/pdd-init` in Claude Code and Copilot) automates the first step — it scans your existing project, detects the tech stack, conventions, and source layout, then creates the `pdd/` structure without touching your code.
 
 ```mermaid
 gantt

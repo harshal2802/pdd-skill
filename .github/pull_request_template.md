@@ -11,6 +11,7 @@
 - Claude Code:
 - GitHub Copilot:
 - Codex:
+- Google Antigravity:
 
 ## Verification
 

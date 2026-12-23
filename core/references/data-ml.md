@@ -2,11 +2,11 @@
 
 > **Last reviewed**: 2026-03
 
-Use this file to enrich Workflows 2, 3, and 5 for data engineering, machine learning, and AI pipeline projects.
+Use this file to enrich the Context, Prompts, and Review workflows for data engineering, machine learning, and AI pipeline projects.
 
 ---
 
-## Additional Context Questions (Workflow 2)
+## Additional Context Questions (Context workflow)
 
 Ask these after the base questions in `project.md`:
 
@@ -82,7 +82,7 @@ Ask these after the base questions in `project.md`:
 
 ---
 
-## Conventions Starter (Workflow 2)
+## Conventions Starter (Context workflow)
 
 ```markdown
 # Data / ML Conventions
@@ -143,7 +143,7 @@ Ask these after the base questions in `project.md`:
 
 ---
 
-## Common Feature Prompt Patterns (Workflow 3)
+## Common Feature Prompt Patterns (Prompts workflow)
 
 ### New pipeline step
 
@@ -302,7 +302,7 @@ Create a deployment pipeline that promotes <model> from training through staging
 
 ---
 
-## Review Checklist (Workflow 5)
+## Review Checklist (Review workflow)
 
 Apply in addition to the universal review dimensions:
 

@@ -43,9 +43,11 @@ echo '{ "skills": [".claude/skills/pdd-skill/providers/claude/skills/pdd/SKILL.m
 ```
 
 Then use PDD — Claude auto-detects your intent, or use slash commands:
-- `/project:pdd-scaffold` — new project
-- `/project:pdd-init` — existing project
-- `/project:pdd-help` — see all commands
+- `/pdd-scaffold` — new project
+- `/pdd-init` — existing project
+- `/pdd-help` — see all commands
+
+With the plugin install the same commands are namespaced, for example `/pdd-skill:pdd-help`.
 
 ## Learn More
 

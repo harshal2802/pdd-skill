@@ -1,3 +1,7 @@
+---
+description: "Check what PDD artifacts exist, what is stale, and what to do next."
+---
+
 # PDD Project Status
 
 Check the health and completeness of the current PDD project setup.
@@ -39,7 +43,7 @@ Scan the current project directory and report on each layer:
 
 | Check | How |
 |---|---|
-| `src/` has committed artifacts | Check if `src/` has files |
+| Source directory has committed artifacts | Use the source directory recorded in `pdd/context/project.md`, or `src/` if none is recorded, and check that it has files |
 | Uncommitted AI output | Check git status for untracked files outside the PDD structure |
 <!-- GENERATED:claude-status-checks:end -->
 

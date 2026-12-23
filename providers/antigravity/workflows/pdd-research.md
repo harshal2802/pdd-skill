@@ -1,7 +1,5 @@
 # Research Before Building
 
-This is the Antigravity adapter for the shared `Research` workflow in `core/workflows/research.md`. Keep shared workflow behavior aligned there; this file exists to preserve Antigravity-specific `/pdd-*` command wording.
-
 ## Purpose
 
 Explore the problem space before implementation so the team can adopt, extend, compose, or build with intention.

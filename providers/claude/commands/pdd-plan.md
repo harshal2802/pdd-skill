@@ -1,8 +1,12 @@
+---
+description: "Break a feature into phases and decide the prompt chain strategy before coding."
+---
+
 # Plan Before Prompting
 
-This is the Claude adapter for the shared `Plan` workflow in `core/workflows/plan.md`. Keep shared workflow behavior aligned there; this file exists to preserve Claude-specific command wording and `$ARGUMENTS` handling.
-
 **User input**: $ARGUMENTS
+
+Project-type reference files are in `${CLAUDE_PLUGIN_ROOT}/core/references/`. If that folder does not exist (a manual install is not given the plugin path), read the same files from `core/references/` in the cloned pdd-skill repo, by default `.claude/skills/pdd-skill/core/references/`.
 
 ## Purpose
 
@@ -95,11 +99,11 @@ Save the plan to `pdd/prompts/features/<area>/PLAN-<feature-name>.md` so it beco
 
 ## Edge Cases
 
-- **Trivial feature**: skip planning and go directly to `/project:pdd-prompts`
+- **Trivial feature**: skip planning and go directly to `pdd-prompts`
 - **Unknowns dominate**: suggest an experiment prompt first
 - **Plan changes mid-implementation**: update the plan file and adjust remaining prompts
 - **Multiple unrelated features**: create separate plans instead of combining them
 
 ## Default Next Step
 
-Move to `/project:pdd-prompts` and generate the first focused implementation prompt.
+Move to `pdd-prompts` and generate the first focused implementation prompt.

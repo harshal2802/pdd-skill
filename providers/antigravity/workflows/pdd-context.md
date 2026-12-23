@@ -1,7 +1,5 @@
 # Write PDD Context Files
 
-This is the Antigravity adapter for the shared `Context` workflow in `core/workflows/context.md`. Keep shared workflow behavior aligned there; this file exists to preserve Antigravity-specific `/pdd-*` command wording.
-
 ## Purpose
 
 Write or update the persistent project context layer so future prompts are grounded in real project constraints.
@@ -26,7 +24,7 @@ Write or update the persistent project context layer so future prompts are groun
 
 ## Detect Project Type First
 
-Load the matching project-type reference file from `references/` to get type-specific questions, conventions, and templates. Provider adapters may translate these paths into provider-specific syntax, but the underlying reference files should stay aligned.
+Load the matching project-type reference file from `references/` to get type-specific questions, conventions, and templates.
 
 | Type | Signals | Reference |
 |---|---|---|
@@ -90,6 +88,9 @@ Use this as the shared base template:
 - Database:
 - Deployment:
 
+## Source directory
+<where the project's code lives, for example `src/`>
+
 ## What good output looks like
 <quality bar, style expectations, standards>
 
@@ -137,4 +138,4 @@ Record important architectural decisions using a durable format:
 
 ## Default Next Step
 
-For simple work, move to `/pdd-prompts`. For higher-risk or ambiguous work, move to `/pdd-research` or `/pdd-plan`. Provider adapters should suggest the provider-specific command or workflow name that matches that transition.
+For simple work, move to `/pdd-prompts`. For higher-risk or ambiguous work, move to `/pdd-research` or `/pdd-plan`.

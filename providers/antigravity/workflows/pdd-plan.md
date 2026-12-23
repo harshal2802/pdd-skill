@@ -1,7 +1,5 @@
 # Plan Before Prompting
 
-This is the Antigravity adapter for the shared `Plan` workflow in `core/workflows/plan.md`. Keep shared workflow behavior aligned there; this file exists to preserve Antigravity-specific `/pdd-*` command wording.
-
 ## Purpose
 
 Break a feature into phases and decide the prompt-chain strategy before generating implementation prompts.

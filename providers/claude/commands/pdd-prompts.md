@@ -1,8 +1,12 @@
+---
+description: "Generate focused feature prompts and place them in the right PDD folder."
+---
+
 # Generate a Feature Prompt
 
-This is the Claude adapter for the shared `Prompts` workflow in `core/workflows/prompts.md`. Keep shared workflow behavior aligned there; this file exists to preserve Claude-specific command wording and `$ARGUMENTS` handling.
-
 **User input**: $ARGUMENTS
+
+Project-type reference files are in `${CLAUDE_PLUGIN_ROOT}/core/references/`. If that folder does not exist (a manual install is not given the plugin path), read the same files from `core/references/` in the cloned pdd-skill repo, by default `.claude/skills/pdd-skill/core/references/`.
 
 ## Purpose
 
@@ -28,7 +32,7 @@ Read the relevant project context first. If `pdd/context/project.md` exists, use
 
 Load the matching project-type reference file for prompt patterns, common feature concerns, and type-specific expectations.
 
-If context is missing, continue but note that a later `/project:pdd-context` pass would improve prompt quality.
+If context is missing, continue but note that a later `pdd-context` pass would improve prompt quality.
 
 ## Step 2: Decompose If Needed
 
@@ -74,12 +78,16 @@ Use a structure like:
 <what should be returned>
 
 ## Constraints
-- <constraint>
+- <constraint, with its reason when the reason is not obvious>
 
-## Examples (optional but recommended)
-Input: <example>
-Output: <example>
+## Done when
+- <tests, commands, or checks that show the output works>
+
+## Examples (optional)
+<only when the output format is hard to describe: two or three varied examples, marked as illustrative>
 ```
+
+Add examples only for format-sensitive output. A single example tends to be copied closely, so prefer a clear description, and when examples are needed give a few that differ from each other.
 
 Save prompts under `pdd/prompts/features/<area>/`, `pdd/prompts/templates/`, or `pdd/prompts/experiments/` depending on maturity and reuse.
 
@@ -101,7 +109,7 @@ If one step fails, fix it and re-run downstream steps as needed instead of resta
 ## Edge Cases
 
 - **Vague goal**: break it into a feature list first
-- **Prompt keeps failing**: route to `/project:pdd-update`
+- **Prompt keeps failing**: route to `pdd-update`
 - **Exploratory work**: save to `pdd/prompts/experiments/` with a date prefix
 - **Recurring structure**: extract a reusable template
 
@@ -113,4 +121,4 @@ If one step fails, fix it and re-run downstream steps as needed instead of resta
 
 ## Default Next Step
 
-Run the prompt, inspect the output, and move to `/project:pdd-review` before committing anything.
+Run the prompt, inspect the output, and move to `pdd-review` before committing anything.

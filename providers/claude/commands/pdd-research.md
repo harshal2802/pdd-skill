@@ -1,6 +1,8 @@
-# Research Before Building
+---
+description: "Explore the problem space, evaluate options, and decide what to build."
+---
 
-This is the Claude adapter for the shared `Research` workflow in `core/workflows/research.md`. Keep shared workflow behavior aligned there; this file exists to preserve Claude-specific command wording and `$ARGUMENTS` handling.
+# Research Before Building
 
 **User input**: $ARGUMENTS
 
@@ -45,7 +47,7 @@ Capture the constraints that shape the decision:
 - timeline or effort budget
 - things that are explicitly out of scope
 
-These notes should be reusable later in `/project:pdd-plan`, `/project:pdd-prompts`, and `/project:pdd-review`.
+These notes should be reusable later in `pdd-plan`, `pdd-prompts`, and `pdd-review`.
 
 ## Step 3: Scan For Existing Solutions
 
@@ -103,9 +105,9 @@ Present findings in a durable format:
 ## Step 5: Decide And Proceed
 
 - **Adopt**: help install, configure, or integrate it
-- **Extend**: move to `/project:pdd-prompts` with adaptation guidance
-- **Compose**: move to `/project:pdd-plan` or `/project:pdd-prompts` depending on complexity
-- **Build**: move to `/project:pdd-plan` for multi-step work, or `/project:pdd-prompts` if the task is still small and clear
+- **Extend**: move to `pdd-prompts` with adaptation guidance
+- **Compose**: move to `pdd-plan` or `pdd-prompts` depending on complexity
+- **Build**: move to `pdd-plan` for multi-step work, or `pdd-prompts` if the task is still small and clear
 
 Record the decision and rejected alternatives in `pdd/context/decisions.md`.
 
@@ -116,9 +118,9 @@ If the findings will matter later, save the full summary in `pdd/context/researc
 - **User already knows what to build**: skip most discovery and do a fast solution scan
 - **User wants to build anyway**: respect the choice, but log the rejected alternatives
 - **Multiple good options**: present the comparison clearly and let the user decide
-- **No existing solutions**: confirm the scan was thorough, then proceed to `/project:pdd-plan`
+- **No existing solutions**: confirm the scan was thorough, then proceed to `pdd-plan`
 - **Problem is too vague**: narrow it to one use case or user story before researching broadly
 
 ## Default Next Step
 
-If the recommendation is to build, move to `/project:pdd-plan`. If the research settles a small change directly, move to `/project:pdd-prompts`.
+If the recommendation is to build, move to `pdd-plan`. If the research settles a small change directly, move to `pdd-prompts`.

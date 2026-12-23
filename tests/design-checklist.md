@@ -106,7 +106,7 @@
 | 5.5 | Auto-detect tech stack | Dependency files present | Identifies languages, frameworks, DB, deployment | |
 | 5.6 | Only creates pdd/ tree | Any init | Does NOT create src/, README, or run git init | |
 | 5.7 | Summary presented | After detection | Shows type, stack, source dir, conventions for confirmation | |
-| 5.8 | Suggests next step | After init completes | Suggests running `/project:pdd-context` | |
+| 5.8 | Suggests next step | After init completes | Suggests running `pdd-context` | |
 
 ---
 
@@ -284,13 +284,13 @@ Every path mentioned in a file must be accessible from where that file runs.
 
 ### 14c. Slash command references
 
-Every `/project:pdd-*` or `/pdd-*` reference points to an existing command.
+Every `pdd-*` or `/pdd-*` reference points to an existing command.
 
 | # | Test Case | How to verify | Result |
 |---|---|---|---|
-| 14.9 | Commands reference valid commands | Every `/project:pdd-*` in command files maps to an existing `providers/claude/commands/pdd-*.md` | |
+| 14.9 | Commands reference valid commands | Every `pdd-*` command name in command files maps to an existing `providers/claude/commands/pdd-*.md` | |
 | 14.10 | Copilot prompts reference valid prompts | Every `/pdd-*` in Copilot prompts maps to an existing `providers/copilot/prompts/pdd-*.prompt.md` | |
-| 14.11 | SKILL.md references valid commands | Every `/project:pdd-*` in SKILL.md maps to an existing command file | |
+| 14.11 | SKILL.md references valid commands | Every `pdd-*` command name in SKILL.md maps to an existing command file | |
 
 ### 14d. README consistency
 
@@ -347,8 +347,8 @@ for f in frontend backend mobile data-ml devops fullstack library cli-devtools e
 done
 
 # 14.9/14.10 — Slash command references point to existing files
-grep -oh '/project:pdd-[a-z]*' providers/claude/commands/*.md | sort -u | while read cmd; do
-  f="providers/claude/commands/$(echo $cmd | sed 's|/project:||').md"
+grep -oh '`/\?pdd-[a-z]*`' providers/claude/commands/*.md providers/claude/skills/pdd/SKILL.md | tr -d '`/' | sort -u | while read cmd; do
+  f="providers/claude/commands/$cmd.md"
   [ -f "$f" ] && echo "OK: $cmd" || echo "BROKEN: $cmd → $f"
 done
 

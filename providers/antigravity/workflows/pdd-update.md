@@ -1,7 +1,5 @@
 # Update an Existing Prompt
 
-This is the Antigravity adapter for the shared `Update` workflow in `core/workflows/update.md`. Keep shared workflow behavior aligned there; this file exists to preserve Antigravity-specific `/pdd-*` command wording.
-
 ## Purpose
 
 Improve a prompt that is underperforming instead of immediately rewriting it from scratch.
@@ -30,10 +28,11 @@ Use this symptom table to guide the diagnosis:
 | Symptom | Likely cause | Fix |
 |---|---|---|
 | Output is too generic | Missing context | Add project or tech context |
-| Output ignores constraints | Constraints are vague or buried | Move constraints higher and make them explicit |
+| Output ignores constraints | The constraint is vague, has no stated reason, or competes with another instruction | State the rule once, plainly, with its reason, and remove or reconcile whatever it competes with |
+| Output over-applies a rule | The rule is repeated or over-emphasized | Delete the repeats and tone down emphasis such as capitals or "never", so the rule applies only where it should |
 | Output does too many things | Task is too broad | Split into multiple prompts |
 | Output format is wrong | Format is underspecified | Add an explicit output format section |
-| Output drifts across runs | Prompt is ambiguous | Add concrete examples or tighter language |
+| Output drifts across runs | The prompt does not say what a finished result looks like | Describe the finished result and give the model a check it can run, such as tests, a command, or a checklist |
 | Output contradicts conventions | No conventions reference | Pull in `pdd/context/conventions.md` |
 
 If possible, run the prompt 2 to 3 times:
@@ -47,10 +46,13 @@ If possible, run the prompt 2 to 3 times:
 Prefer the smallest effective change:
 
 - add missing context
-- elevate buried constraints
-- add a concrete example
+- state a vague or buried constraint once, with the reason behind it
+- remove instructions that repeat or compete with each other
+- say what a finished result looks like and add a check the model can run
 - narrow the task
 - split one overloaded prompt into smaller prompts
+
+Reach for an example only when the output format is hard to describe in words. Models tend to copy a single example closely, so give two or three that differ and say they are illustrative.
 
 Only recommend a full rewrite when more than half the prompt needs to change.
 

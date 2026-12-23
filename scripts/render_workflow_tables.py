@@ -3,7 +3,6 @@ import argparse
 import json
 import pathlib
 import re
-import subprocess
 import sys
 
 
@@ -13,18 +12,19 @@ _VERSION_OVERRIDE = None
 
 
 def get_version():
+    """Version shown in the help documents.
+
+    Defaults to the Claude plugin manifest so the help text cannot drift from the
+    version users actually install. A release tag passed with --version is
+    normalized the same way (`v1.5.0` -> `1.5.0`).
+    """
     if _VERSION_OVERRIDE:
-        return _VERSION_OVERRIDE
-    try:
-        result = subprocess.run(
-            ["git", "describe", "--tags", "--always"],
-            capture_output=True, text=True, cwd=ROOT,
-        )
-        if result.returncode == 0:
-            return result.stdout.strip()
-    except FileNotFoundError:
-        pass
-    return "unknown"
+        return _VERSION_OVERRIDE.removeprefix("v")
+    with PLUGIN_MANIFEST_PATH.open() as fh:
+        return json.load(fh)["version"]
+
+
+PLUGIN_MANIFEST_PATH = ROOT / "providers/claude/plugin/plugin.json"
 ADAPTER_DOCS_PATH = ROOT / "core/metadata/adapter-docs.json"
 CLAUDE_SKILL_PATH = ROOT / "core/metadata/claude-skill.json"
 WORKFLOWS_PATH = ROOT / "core/metadata/workflows.json"
@@ -210,10 +210,34 @@ def command_name(workflow, provider_id, style):
     if style == "full":
         return full
     if style == "bare":
-        if provider_id == "claude":
-            return full.replace("/project:", "")
         return full.lstrip("/")
     raise ValueError(f"Unknown style: {style}")
+
+
+def inline_command_name(workflow, provider_id):
+    """Command name as written inside instructions the model reads.
+
+    Claude Code exposes the same command file as `/pdd-review` (copied into
+    `.claude/commands/`) or `/pdd-skill:pdd-review` (plugin install), so
+    instructions use the bare name, which is correct for both.
+    """
+    return command_name(workflow, provider_id, "bare" if provider_id == "claude" else "full")
+
+
+def claude_frontmatter(description):
+    return f"---\ndescription: {json.dumps(description)}\n---\n\n"
+
+
+CLAUDE_REFERENCES_DIR = "${CLAUDE_PLUGIN_ROOT}/core/references/"
+CLAUDE_PLUGIN_COMMAND_NOTE = (
+    "When PDD is installed as a plugin, Claude Code namespaces these commands: "
+    "`/pdd-help` becomes `/pdd-skill:pdd-help`, and so on."
+)
+CLAUDE_REFERENCES_NOTE = (
+    f"Project-type reference files are in `{CLAUDE_REFERENCES_DIR}`. If that folder does not exist "
+    "(a manual install is not given the plugin path), read the same files from `core/references/` "
+    "in the cloned pdd-skill repo, by default `.claude/skills/pdd-skill/core/references/`."
+)
 
 
 def provider_rows(workflows, provider_id):
@@ -257,7 +281,7 @@ def render_scenarios(workflows, help_meta, provider_id):
     rows = []
     for scenario in help_meta["scenario_routes"]:
         command_chain = " -> ".join(
-            f"`{command_name(workflow_map[workflow_id], provider_id, 'bare' if provider_id == 'claude' else 'full')}`"
+            f"`{inline_command_name(workflow_map[workflow_id], provider_id)}`"
             for workflow_id in scenario["workflow_ids"]
         )
         rows.append((scenario["goal"], command_chain))
@@ -276,7 +300,7 @@ def render_command_detail(workflows, help_meta, provider_id):
         for candidate_id, candidate in workflow_map.items():
             next_step = next_step.replace(
                 f"{{{candidate_id}}}",
-                f"`{command_name(candidate, provider_id, 'bare' if provider_id == 'claude' else 'full')}`",
+                f"`{inline_command_name(candidate, provider_id)}`",
             )
         lines.append(
             "| {} | {} | {} | {} | {} |".format(
@@ -292,7 +316,7 @@ def render_command_detail(workflows, help_meta, provider_id):
 
 def render_help_document(workflows, help_meta, provider_id):
     if provider_id == "claude":
-        frontmatter = ""
+        frontmatter = claude_frontmatter(workflow_by_id(workflows)["help"]["summary"])
         user_input = "**User input**: $ARGUMENTS\n\n"
         specific_heading = "## If the user passed an argument"
         specific_text = (
@@ -345,6 +369,7 @@ def render_help_document(workflows, help_meta, provider_id):
         raise ValueError(f"Unsupported help provider_id: {provider_id}")
 
     version = get_version()
+    plugin_note = f"{CLAUDE_PLUGIN_COMMAND_NOTE}\n\n" if provider_id == "claude" else ""
 
     return (
         f"{frontmatter}"
@@ -372,6 +397,7 @@ def render_help_document(workflows, help_meta, provider_id):
         f"<!-- GENERATED:{markers['command_groups']}:start -->\n"
         f"{grouped_help_tables(workflows, provider_id)}\n"
         f"<!-- GENERATED:{markers['command_groups']}:end -->\n\n"
+        f"{plugin_note}"
         "### \"What should I use?\"\n\n"
         f"<!-- GENERATED:{markers['scenarios']}:start -->\n"
         f"{render_scenarios(workflows, help_meta, provider_id)}\n"
@@ -398,9 +424,9 @@ def render_status_output(status_meta):
     return f"```text\n{code}\n```\n\n{status_meta['closing_note']}"
 
 
-def render_status_document(status_meta, provider_id):
+def render_status_document(status_meta, provider_id, workflows):
     if provider_id == "claude":
-        frontmatter = ""
+        frontmatter = claude_frontmatter(workflow_by_id(workflows)["status"]["summary"])
         user_input = "**User input**: $ARGUMENTS\n\n"
         markers = {
             "checks": "claude-status-checks",
@@ -458,7 +484,7 @@ def render_routing_table(workflows, routing_meta, provider_id):
         workflow = workflow_map[route["workflow_id"]]
         if provider_id == "claude":
             left = route["claude_signal"]
-            right = f"-> **{workflow['label']}**: run `{workflow['providers']['claude']}`"
+            right = f"-> **{workflow['label']}**: run `{inline_command_name(workflow, 'claude')}`"
         elif provider_id == "copilot":
             left = route["copilot_intent"]
             right = f"Use `{workflow['providers']['copilot']}`"
@@ -487,13 +513,25 @@ def render_claude_workflow_overview(workflows, claude_skill_meta):
     return "\n".join(lines)
 
 
-def render_claude_transitions(claude_skill_meta):
+def render_claude_transitions(workflows, claude_skill_meta, provider_id):
+    """Render the skill's transition table.
+
+    `suggest_next` may name a workflow as `{workflow_id}`; it is replaced with
+    the command name of the provider the table is rendered for.
+    """
+    workflow_map = workflow_by_id(workflows)
     lines = [
         "| Just finished | Suggest next |",
         "|---|---|",
     ]
     for item in claude_skill_meta["transitions"]:
-        lines.append(f"| {item['just_finished']} | {item['suggest_next']} |")
+        suggest_next = item["suggest_next"]
+        for workflow_id, workflow in workflow_map.items():
+            suggest_next = suggest_next.replace(
+                f"{{{workflow_id}}}",
+                f"`{inline_command_name(workflow, provider_id)}`",
+            )
+        lines.append(f"| {item['just_finished']} | {suggest_next} |")
     return "\n".join(lines)
 
 
@@ -512,9 +550,12 @@ def transform_inline_code(text, workflows, provider_id):
     def replace(match):
         code = match.group(1)
         if code in workflow_map:
-            return f"`{workflow_map[code]['providers'][provider_id]}`"
-        if provider_id == "copilot" and code.startswith("references/"):
-            return f"`#file:{code}`"
+            return f"`{inline_command_name(workflow_map[code], provider_id)}`"
+        if code.startswith("references/"):
+            if provider_id == "copilot":
+                return f"`#file:{code}`"
+            if provider_id == "claude":
+                return f"`{CLAUDE_REFERENCES_DIR}{code.removeprefix('references/')}`"
         return match.group(0)
 
     return INLINE_CODE_RE.sub(replace, text)
@@ -527,48 +568,34 @@ def render_shared_workflow_body(workflow_id, workflows, provider_id):
 
 
 def render_workflow_adapter_document(workflow, adapter_meta, workflows, provider_id):
+    # Rendered files are read by the model as instructions, so they carry only
+    # the workflow itself. Notes for maintainers belong in docs/maintenance.md.
     body = render_shared_workflow_body(workflow["id"], workflows, provider_id)
     title = adapter_meta["title"]
 
     if provider_id == "claude":
-        adapter_note = (
-            f"This is the Claude adapter for the shared `{workflow['label']}` workflow in "
-            f"`core/workflows/{workflow['id']}.md`. Keep shared workflow behavior aligned there; "
-            "this file exists to preserve Claude-specific command wording and `$ARGUMENTS` handling."
-        )
+        references_note = f"{CLAUDE_REFERENCES_NOTE}\n\n" if "reference file" in body else ""
         return (
+            f"{claude_frontmatter(workflow['summary'])}"
             f"# {title}\n\n"
-            f"{adapter_note}\n\n"
             "**User input**: $ARGUMENTS\n\n"
+            f"{references_note}"
             f"{body}\n"
         )
 
     if provider_id == "copilot":
-        adapter_note = (
-            f"This is the Copilot adapter for the shared `{workflow['label']}` workflow in "
-            f"`core/workflows/{workflow['id']}.md`. Keep shared workflow behavior aligned there; "
-            "this file exists to preserve Copilot-specific frontmatter, `#file:` references, "
-            "and `/pdd-*` command wording."
-        )
         return (
             "---\n"
             "agent: agent\n"
             f'description: "{adapter_meta["copilot_description"]}"\n'
             "---\n\n"
             f"# {title}\n\n"
-            f"{adapter_note}\n\n"
             f"{body}\n"
         )
 
     if provider_id == "antigravity":
-        adapter_note = (
-            f"This is the Antigravity adapter for the shared `{workflow['label']}` workflow in "
-            f"`core/workflows/{workflow['id']}.md`. Keep shared workflow behavior aligned there; "
-            "this file exists to preserve Antigravity-specific `/pdd-*` command wording."
-        )
         return (
             f"# {title}\n\n"
-            f"{adapter_note}\n\n"
             f"{body}\n"
         )
 
@@ -613,7 +640,7 @@ def render_files():
         },
         ROOT / "providers/claude/skills/pdd/SKILL.md": {
             "claude-workflow-overview": render_claude_workflow_overview(workflows, claude_skill_meta),
-            "claude-workflow-transitions": render_claude_transitions(claude_skill_meta),
+            "claude-workflow-transitions": render_claude_transitions(workflows, claude_skill_meta, "claude"),
             "claude-quick-path": f"**Quick path**: {principles_meta['claude_quick_path']}",
             "claude-principles": render_principles(principles_meta, "claude"),
             "claude-routing-table": render_routing_table(workflows, routing_meta, "claude"),
@@ -637,7 +664,7 @@ def render_files():
         },
         ROOT / "providers/antigravity/skills/pdd/SKILL.md": {
             "antigravity-workflow-overview": render_claude_workflow_overview(workflows, claude_skill_meta),
-            "antigravity-workflow-transitions": render_claude_transitions(claude_skill_meta),
+            "antigravity-workflow-transitions": render_claude_transitions(workflows, claude_skill_meta, "antigravity"),
             "antigravity-quick-path": f"**Quick path**: {principles_meta['claude_quick_path']}",
             "antigravity-principles": render_principles(principles_meta, "antigravity"),
             "antigravity-routing-table": render_routing_table(workflows, routing_meta, "antigravity"),
@@ -647,9 +674,9 @@ def render_files():
         ROOT / "providers/claude/commands/pdd-help.md": render_help_document(workflows, help_meta, "claude"),
         ROOT / "providers/copilot/prompts/pdd-help.prompt.md": render_help_document(workflows, help_meta, "copilot"),
         ROOT / "providers/antigravity/workflows/pdd-help.md": render_help_document(workflows, help_meta, "antigravity"),
-        ROOT / "providers/claude/commands/pdd-status.md": render_status_document(status_meta, "claude"),
-        ROOT / "providers/copilot/prompts/pdd-status.prompt.md": render_status_document(status_meta, "copilot"),
-        ROOT / "providers/antigravity/workflows/pdd-status.md": render_status_document(status_meta, "antigravity"),
+        ROOT / "providers/claude/commands/pdd-status.md": render_status_document(status_meta, "claude", workflows),
+        ROOT / "providers/copilot/prompts/pdd-status.prompt.md": render_status_document(status_meta, "copilot", workflows),
+        ROOT / "providers/antigravity/workflows/pdd-status.md": render_status_document(status_meta, "antigravity", workflows),
     }
     for workflow_id in WORKFLOW_RENDER_IDS:
         workflow = workflow_map[workflow_id]
@@ -698,7 +725,7 @@ def render_files():
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true", help="fail if generated sections are stale")
-    parser.add_argument("--version", default=None, help="version string to stamp into help output (defaults to git describe)")
+    parser.add_argument("--version", default=None, help="version string to stamp into help output (defaults to the Claude plugin manifest version)")
     args = parser.parse_args()
 
     global _VERSION_OVERRIDE

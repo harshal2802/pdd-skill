@@ -2,11 +2,11 @@
 
 > **Last reviewed**: 2026-03
 
-Use this file to enrich Workflows 2, 3, and 5 for embedded systems and IoT projects (MCU firmware, RTOS applications, bare-metal drivers, sensor networks, edge devices, and similar hardware-constrained software).
+Use this file to enrich the Context, Prompts, and Review workflows for embedded systems and IoT projects (MCU firmware, RTOS applications, bare-metal drivers, sensor networks, edge devices, and similar hardware-constrained software).
 
 ---
 
-## Additional Context Questions (Workflow 2)
+## Additional Context Questions (Context workflow)
 
 Ask these after the base questions in `project.md`:
 
@@ -63,7 +63,7 @@ Ask these after the base questions in `project.md`:
 
 ---
 
-## Conventions Starter (Workflow 2)
+## Conventions Starter (Context workflow)
 
 ```markdown
 # Embedded / IoT Conventions
@@ -110,7 +110,7 @@ Ask these after the base questions in `project.md`:
 
 ---
 
-## Common Feature Prompt Patterns (Workflow 3)
+## Common Feature Prompt Patterns (Prompts workflow)
 
 ### New peripheral driver
 
@@ -218,7 +218,7 @@ Implement a <protocol> (MQTT / BLE / Zigbee / LoRa / CAN bus) communication hand
 
 ---
 
-## Review Checklist (Workflow 5)
+## Review Checklist (Review workflow)
 
 Apply in addition to the universal review dimensions:
 

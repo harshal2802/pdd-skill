@@ -5,8 +5,6 @@ description: "Scaffold a new PDD project with folders, context files, and git in
 
 # Scaffold a PDD Project
 
-This is the Copilot adapter for the shared `Scaffold` workflow in `core/workflows/scaffold.md`. Keep shared workflow behavior aligned there; this file exists to preserve Copilot-specific frontmatter, `#file:` references, and `/pdd-*` command wording.
-
 ## Purpose
 
 Set up a brand new PDD project structure for a project that does not have an established repo layout yet.
