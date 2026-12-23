@@ -2,11 +2,11 @@
 
 > **Last reviewed**: 2026-04
 
-Use this file to enrich Workflows 2, 3, and 5 for frontend and UI projects (React, Vue, Angular, Svelte, vanilla JS/TS, and related stacks).
+Use this file to enrich the Context, Prompts, and Review workflows for frontend and UI projects (React, Vue, Angular, Svelte, vanilla JS/TS, and related stacks).
 
 ---
 
-## Additional Context Questions (Workflow 2)
+## Additional Context Questions (Context workflow)
 
 Ask these after the base questions in `project.md`:
 
@@ -58,7 +58,7 @@ Ask these after the base questions in `project.md`:
 
 ---
 
-## Conventions Starter (Workflow 2)
+## Conventions Starter (Context workflow)
 
 ```markdown
 # Frontend Conventions
@@ -135,7 +135,7 @@ Ask these after the base questions in `project.md`:
 
 ---
 
-## Common Feature Prompt Patterns (Workflow 3)
+## Common Feature Prompt Patterns (Prompts workflow)
 
 ### New component
 
@@ -198,7 +198,7 @@ Create a custom React hook `use<DataName>` that fetches <data> from <endpoint>.
 
 ---
 
-## Review Checklist (Workflow 5)
+## Review Checklist (Review workflow)
 
 Apply these in addition to the universal review dimensions:
 

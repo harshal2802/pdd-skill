@@ -85,10 +85,10 @@
       "title": "4. Output layer",
       "checks": [
         {
-          "check": "`src/` has committed artifacts",
-          "claude_how": "Check if `src/` has files",
-          "copilot_how": "Check if `src/` has files",
-          "antigravity_how": "Check if `src/` has files"
+          "check": "Source directory has committed artifacts",
+          "claude_how": "Use the source directory recorded in `pdd/context/project.md`, or `src/` if none is recorded, and check that it has files",
+          "copilot_how": "Use the source directory recorded in `pdd/context/project.md`, or `src/` if none is recorded, and check that it has files",
+          "antigravity_how": "Use the source directory recorded in `pdd/context/project.md`, or `src/` if none is recorded, and check that it has files"
         },
         {
           "check": "Uncommitted AI output",

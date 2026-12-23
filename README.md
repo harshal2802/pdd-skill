@@ -8,7 +8,7 @@ For simple features, you only need **Context → Prompts → Review**. Research,
 
 ## Installation
 
-PDD is packaged for three surfaces from the same shared core:
+PDD is packaged for four surfaces from the same shared core:
 
 | Provider | Adapter | Notes |
 |---|---|---|
@@ -126,7 +126,8 @@ pdd-skill/
 ├── providers/
 │   ├── claude/             # Claude Code skill, commands, hooks, plugin metadata
 │   ├── copilot/            # Copilot prompt files + always-on instructions
-│   └── codex/              # Codex plugin + skill adapter
+│   ├── codex/              # Codex plugin + skill adapter
+│   └── antigravity/        # Antigravity skill, workflows, and GEMINI.md rules
 ├── plugins/
 │   └── pdd-skill           # Codex plugin compatibility path
 └── .agents/plugins/        # Codex repo-local marketplace metadata
@@ -186,20 +187,22 @@ Invoke them in Claude Code:
 <!-- GENERATED:claude-command-table:start -->
 | Command | What it does |
 |---|---|
-| `/project:pdd-scaffold` | Set up a new PDD project with folders, context stubs, and starter guidance. |
-| `/project:pdd-init` | Add PDD structure to an existing repository and infer a starting context. |
-| `/project:pdd-context` | Write or update the persistent project context files that future prompts depend on. |
-| `/project:pdd-research` | Explore the problem space, evaluate options, and decide what to build. |
-| `/project:pdd-plan` | Break a feature into phases and decide the prompt chain strategy before coding. |
-| `/project:pdd-prompts` | Generate focused feature prompts and place them in the right PDD folder. |
-| `/project:pdd-update` | Diagnose and improve a prompt that is producing weak or incorrect output. |
-| `/project:pdd-review` | Verify and review AI-generated output before it is committed. |
-| `/project:pdd-eval` | Track prompt quality over time with repeatable evaluation criteria. |
-| `/project:pdd-status` | Check what PDD artifacts exist, what is stale, and what to do next. |
-| `/project:pdd-help` | Show the available workflows, when to use them, and the typical sequence. |
+| `/pdd-scaffold` | Set up a new PDD project with folders, context stubs, and starter guidance. |
+| `/pdd-init` | Add PDD structure to an existing repository and infer a starting context. |
+| `/pdd-context` | Write or update the persistent project context files that future prompts depend on. |
+| `/pdd-research` | Explore the problem space, evaluate options, and decide what to build. |
+| `/pdd-plan` | Break a feature into phases and decide the prompt chain strategy before coding. |
+| `/pdd-prompts` | Generate focused feature prompts and place them in the right PDD folder. |
+| `/pdd-update` | Diagnose and improve a prompt that is producing weak or incorrect output. |
+| `/pdd-review` | Verify and review AI-generated output before it is committed. |
+| `/pdd-eval` | Track prompt quality over time with repeatable evaluation criteria. |
+| `/pdd-status` | Check what PDD artifacts exist, what is stale, and what to do next. |
+| `/pdd-help` | Show the available workflows, when to use them, and the typical sequence. |
 <!-- GENERATED:claude-command-table:end -->
 
-All commands accept optional arguments, e.g., `/project:pdd-scaffold my-api` or `/project:pdd-review paste your code here`.
+All commands accept optional arguments, e.g., `/pdd-scaffold my-api` or `/pdd-review paste your code here`.
+
+With the plugin install, Claude Code namespaces the commands under the plugin name: `/pdd-skill:pdd-scaffold`, `/pdd-skill:pdd-review`, and so on. The names above are what you get when the command files are copied into `.claude/commands/`.
 
 In Antigravity (workflow files auto-expose as `/`-prefixed slash commands):
 
@@ -259,7 +262,7 @@ You can also jump directly to any workflow with slash commands, or let the skill
 
 | Path | Purpose |
 |---|---|
-| `core/workflows/` | Provider-agnostic workflow definitions shared across Claude, Copilot, and Codex |
+| `core/workflows/` | Provider-agnostic workflow definitions shared across Claude, Copilot, Codex, and Antigravity |
 | `core/references/` | Shared project-type references used to tailor context questions and review checklists |
 | `core/examples/` | Complete example PDD projects |
 | `core/metadata/workflows.json` | Structured workflow ids, labels, categories, and provider mappings |

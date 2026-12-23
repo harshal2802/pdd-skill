@@ -42,7 +42,7 @@ Scan the current project directory and report on each layer:
 
 | Check | How |
 |---|---|
-| `src/` has committed artifacts | Check if `src/` has files |
+| Source directory has committed artifacts | Use the source directory recorded in `pdd/context/project.md`, or `src/` if none is recorded, and check that it has files |
 | Uncommitted AI output | Check git status for untracked files outside the PDD structure |
 <!-- GENERATED:copilot-status-checks:end -->
 

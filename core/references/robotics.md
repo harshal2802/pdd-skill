@@ -2,11 +2,11 @@
 
 > **Last reviewed**: 2026-03
 
-Use this file to enrich Workflows 2, 3, and 5 for robotics projects — autonomous robots, manipulator arms, drones, mobile robots, and autonomous vehicles built with ROS/ROS2 or custom frameworks, including simulation-first development, real-time control, and safety-critical systems.
+Use this file to enrich the Context, Prompts, and Review workflows for robotics projects — autonomous robots, manipulator arms, drones, mobile robots, and autonomous vehicles built with ROS/ROS2 or custom frameworks, including simulation-first development, real-time control, and safety-critical systems.
 
 ---
 
-## Additional Context Questions (Workflow 2)
+## Additional Context Questions (Context workflow)
 
 Ask these after the base questions in `project.md`:
 
@@ -98,7 +98,7 @@ Ask these after the base questions in `project.md`:
 
 ---
 
-## Conventions Starter (Workflow 2)
+## Conventions Starter (Context workflow)
 
 ```markdown
 # Robotics / ROS Conventions
@@ -160,7 +160,7 @@ Ask these after the base questions in `project.md`:
 
 ---
 
-## Common Feature Prompt Patterns (Workflow 3)
+## Common Feature Prompt Patterns (Prompts workflow)
 
 ### New ROS2 node
 
@@ -292,7 +292,7 @@ Implement motion planning and execution for <motion type> (e.g., pick-and-place,
 
 ---
 
-## Review Checklist (Workflow 5)
+## Review Checklist (Review workflow)
 
 Apply in addition to the universal review dimensions:
 

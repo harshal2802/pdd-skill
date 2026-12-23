@@ -252,6 +252,126 @@ def validate_scaffold_contract():
     )
 
 
+FRONTMATTER_RE = re.compile(r"\A---\n(.*?)\n---\n", re.DOTALL)
+CLAUDE_REFERENCE_RE = re.compile(r"\$\{CLAUDE_PLUGIN_ROOT\}/([A-Za-z0-9_./-]+\.md)")
+MAINTAINER_NOTE_FRAGMENTS = (
+    "adapter for the shared",
+    "Keep shared workflow behavior aligned",
+    "Provider adapters",
+)
+
+
+def shipped_instruction_files():
+    """Files a model reads as instructions after any provider's install."""
+    paths = []
+    for pattern in (
+        "core/workflows/*.md",
+        "core/references/*.md",
+        "providers/claude/commands/*.md",
+        "providers/claude/skills/pdd/SKILL.md",
+        "providers/claude/hooks/hooks.json",
+        "providers/copilot/copilot-instructions.md",
+        "providers/copilot/prompts/*.prompt.md",
+        "providers/codex/plugin/skills/pdd/SKILL.md",
+        "providers/antigravity/GEMINI.md",
+        "providers/antigravity/skills/pdd/SKILL.md",
+        "providers/antigravity/workflows/*.md",
+    ):
+        paths.extend(sorted(ROOT.glob(pattern)))
+    return paths
+
+
+def validate_claude_commands(workflows):
+    """Claude command files carry a description and paths that resolve in a plugin install."""
+    summaries = {workflow["id"]: workflow["summary"] for workflow in workflows}
+    for workflow_id, summary in summaries.items():
+        path = ROOT / f"providers/claude/commands/pdd-{workflow_id}.md"
+        text = path.read_text()
+        match = FRONTMATTER_RE.match(text)
+        assert_true(bool(match), f"{path.relative_to(ROOT)} starts with frontmatter")
+        assert_equal(
+            match.group(1),
+            f"description: {json.dumps(summary)}",
+            f"{path.relative_to(ROOT)} description matches the workflow summary",
+        )
+        assert_true("$ARGUMENTS" in text, f"{path.relative_to(ROOT)} still passes $ARGUMENTS through")
+        # The marketplace entry's source is "./", so the plugin root is the repo root.
+        for relative in sorted(set(CLAUDE_REFERENCE_RE.findall(text))):
+            assert_true(
+                (ROOT / relative).is_file(),
+                f"{path.relative_to(ROOT)} plugin path resolves: {relative}",
+            )
+
+    context_text = (ROOT / "providers/claude/commands/pdd-context.md").read_text()
+    referenced = {pathlib.Path(relative).name for relative in CLAUDE_REFERENCE_RE.findall(context_text)}
+    available = {path.name for path in (ROOT / "core/references").glob("*.md")}
+    assert_equal(referenced, available, "Claude context command points at every shared reference file")
+    assert_true(
+        "`references/" not in context_text,
+        "Claude context command has no bare references/ path left",
+    )
+
+
+def validate_provider_isolation():
+    """A Claude-side fix must not leak Claude syntax into the other providers."""
+    for path in shipped_instruction_files():
+        relative = path.relative_to(ROOT)
+        text = path.read_text()
+        assert_true("/project:" not in text, f"{relative} does not use the retired /project: command form")
+        for fragment in MAINTAINER_NOTE_FRAGMENTS:
+            assert_true(fragment not in text, f"{relative} carries no maintainer note: {fragment!r}")
+        if not str(relative).startswith("providers/claude/"):
+            assert_true("CLAUDE_PLUGIN_ROOT" not in text, f"{relative} has no Claude-only plugin path")
+            assert_true("$ARGUMENTS" not in text, f"{relative} has no Claude-only $ARGUMENTS placeholder")
+        if str(relative).startswith("providers/antigravity/workflows/"):
+            assert_true(not text.startswith("---"), f"{relative} keeps Antigravity's frontmatter-free format")
+            assert_true(len(text) <= 12000, f"{relative} stays under Antigravity's 12,000 character workflow limit")
+        if str(relative).startswith("providers/copilot/prompts/"):
+            assert_true(text.startswith("---\nagent: agent\n"), f"{relative} keeps Copilot's `agent: agent` frontmatter")
+
+    for path in sorted((ROOT / "core/references").glob("*.md")):
+        text = path.read_text()
+        assert_true(
+            not re.search(r"Workflows? \d", text),
+            f"{path.relative_to(ROOT)} names workflows instead of numbering them",
+        )
+
+
+def validate_help_version():
+    manifest_version = load_json("providers/claude/plugin/plugin.json")["version"]
+    for relative_path in (
+        "providers/claude/commands/pdd-help.md",
+        "providers/copilot/prompts/pdd-help.prompt.md",
+        "providers/antigravity/workflows/pdd-help.md",
+    ):
+        text = (ROOT / relative_path).read_text()
+        match = re.search(r"^> \*\*Version\*\*: (.+)$", text, re.MULTILINE)
+        assert_true(bool(match), f"{relative_path} shows a version")
+        assert_equal(
+            match.group(1).removeprefix("v"),
+            manifest_version,
+            f"{relative_path} version matches the Claude plugin manifest",
+        )
+
+
+def validate_status_source_directory():
+    status_meta = load_json("core/metadata/status.json")
+    output_checks = [
+        check for layer in status_meta["layers"] if layer["title"].startswith("4.") for check in layer["checks"]
+    ]
+    source_check = output_checks[0]
+    for key in ("claude_how", "copilot_how", "antigravity_how"):
+        assert_true(
+            "pdd/context/project.md" in source_check[key],
+            f"status source directory check reads project.md ({key})",
+        )
+    context_text = (ROOT / "core/workflows/context.md").read_text()
+    assert_true(
+        "## Source directory" in context_text,
+        "context template records the source directory that status reads",
+    )
+
+
 def main():
     workflows, workflow_ids, provider_ids = validate_workflows()
     validate_adapter_docs(workflows)
@@ -262,6 +382,10 @@ def main():
     validate_claude_skill(workflows)
     validate_generated_markers()
     validate_scaffold_contract()
+    validate_claude_commands(workflows)
+    validate_provider_isolation()
+    validate_help_version()
+    validate_status_source_directory()
 
 
 if __name__ == "__main__":

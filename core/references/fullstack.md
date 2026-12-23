@@ -2,13 +2,13 @@
 
 > **Last reviewed**: 2026-03
 
-Use this file to enrich Workflows 2, 3, and 5 for full-stack projects where frontend and backend live in the same codebase or are tightly coupled (Next.js, Nuxt, SvelteKit, Remix, T3 stack, etc.).
+Use this file to enrich the Context, Prompts, and Review workflows for full-stack projects where frontend and backend live in the same codebase or are tightly coupled (Next.js, Nuxt, SvelteKit, Remix, T3 stack, etc.).
 
 This reference combines concerns from `frontend.md` and `backend.md`. For deep dives on either side, read those files alongside this one.
 
 ---
 
-## Additional Context Questions (Workflow 2)
+## Additional Context Questions (Context workflow)
 
 Ask these after the base questions in `project.md`:
 
@@ -50,7 +50,7 @@ Ask these after the base questions in `project.md`:
 
 ---
 
-## Conventions Starter (Workflow 2)
+## Conventions Starter (Context workflow)
 
 ```markdown
 # Full-Stack Conventions
@@ -96,7 +96,7 @@ Ask these after the base questions in `project.md`:
 
 ---
 
-## Common Feature Prompt Patterns (Workflow 3)
+## Common Feature Prompt Patterns (Prompts workflow)
 
 ### Full-stack feature (data + UI)
 
@@ -156,7 +156,7 @@ Create a page at `/<route>` that requires authentication.
 
 ---
 
-## Review Checklist (Workflow 5)
+## Review Checklist (Review workflow)
 
 Apply in addition to the universal review dimensions. Also load `frontend.md` and `backend.md` checklists for deeper coverage of each side.
 

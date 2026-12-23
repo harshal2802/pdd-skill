@@ -1,6 +1,8 @@
-# Update an Existing Prompt
+---
+description: "Diagnose and improve a prompt that is producing weak or incorrect output."
+---
 
-This is the Claude adapter for the shared `Update` workflow in `core/workflows/update.md`. Keep shared workflow behavior aligned there; this file exists to preserve Claude-specific command wording and `$ARGUMENTS` handling.
+# Update an Existing Prompt
 
 **User input**: $ARGUMENTS
 
@@ -32,10 +34,11 @@ Use this symptom table to guide the diagnosis:
 | Symptom | Likely cause | Fix |
 |---|---|---|
 | Output is too generic | Missing context | Add project or tech context |
-| Output ignores constraints | Constraints are vague or buried | Move constraints higher and make them explicit |
+| Output ignores constraints | The constraint is vague, has no stated reason, or competes with another instruction | State the rule once, plainly, with its reason, and remove or reconcile whatever it competes with |
+| Output over-applies a rule | The rule is repeated or over-emphasized | Delete the repeats and tone down emphasis such as capitals or "never", so the rule applies only where it should |
 | Output does too many things | Task is too broad | Split into multiple prompts |
 | Output format is wrong | Format is underspecified | Add an explicit output format section |
-| Output drifts across runs | Prompt is ambiguous | Add concrete examples or tighter language |
+| Output drifts across runs | The prompt does not say what a finished result looks like | Describe the finished result and give the model a check it can run, such as tests, a command, or a checklist |
 | Output contradicts conventions | No conventions reference | Pull in `pdd/context/conventions.md` |
 
 If possible, run the prompt 2 to 3 times:
@@ -49,10 +52,13 @@ If possible, run the prompt 2 to 3 times:
 Prefer the smallest effective change:
 
 - add missing context
-- elevate buried constraints
-- add a concrete example
+- state a vague or buried constraint once, with the reason behind it
+- remove instructions that repeat or compete with each other
+- say what a finished result looks like and add a check the model can run
 - narrow the task
 - split one overloaded prompt into smaller prompts
+
+Reach for an example only when the output format is hard to describe in words. Models tend to copy a single example closely, so give two or three that differ and say they are illustrative.
 
 Only recommend a full rewrite when more than half the prompt needs to change.
 
@@ -71,15 +77,15 @@ Where possible, show a before/after diff of the key sections so the user can lea
 ## Step 4: Verify And Version
 
 - suggest re-running the updated prompt 2 to 3 times
-- recommend reviewing the new output with `/project:pdd-review`
+- recommend reviewing the new output with `pdd-review`
 - keep version history clear so the team knows what was fixed
 
 If the old prompt is effectively abandoned, move it to `pdd/prompts/experiments/` with a date prefix instead of silently losing that history.
 
 ## When To Start Fresh
 
-Start from scratch only when the prompt is fundamentally the wrong shape for the job. In that case, route back to `/project:pdd-prompts` and preserve the old prompt as an experiment or historical reference.
+Start from scratch only when the prompt is fundamentally the wrong shape for the job. In that case, route back to `pdd-prompts` and preserve the old prompt as an experiment or historical reference.
 
 ## Default Next Step
 
-Re-run the prompt, then move to `/project:pdd-review` on the resulting output.
+Re-run the prompt, then move to `pdd-review` on the resulting output.

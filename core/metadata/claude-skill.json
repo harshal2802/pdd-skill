@@ -44,7 +44,7 @@
     },
     {
       "just_finished": "**Init**",
-      "suggest_next": "-> Context: *\"PDD structure is ready. Run `/project:pdd-context` to fill in your context files; I'll use what I detected as a starting point.\"*"
+      "suggest_next": "-> Context: *\"PDD structure is ready. Run {context} to fill in your context files; I'll use what I detected as a starting point.\"*"
     },
     {
       "just_finished": "**Context**",
@@ -64,11 +64,11 @@
     },
     {
       "just_finished": "**Prompts**",
-      "suggest_next": "-> Run the prompt 2 to 3 times, then -> Review: *\"Run this prompt, then `/project:pdd-review` to verify and review the output.\"* For critical prompts, create a Level 1 eval first."
+      "suggest_next": "-> Run the prompt 2 to 3 times, then -> Review: *\"Run this prompt, then {review} to verify and review the output.\"* For critical prompts, create a Level 1 eval first."
     },
     {
       "just_finished": "**Update**",
-      "suggest_next": "-> Re-run the prompt, then -> Review: *\"Try the updated prompt and run `/project:pdd-review` on the output.\"*"
+      "suggest_next": "-> Re-run the prompt, then -> Review: *\"Try the updated prompt and run {review} on the output.\"*"
     },
     {
       "just_finished": "**Review** - issues found",
@@ -76,7 +76,7 @@
     },
     {
       "just_finished": "**Review** - looks good",
-      "suggest_next": "-> Commit both prompt and output. -> Eval: *\"Consider running `/project:pdd-eval` to track this prompt's quality over time.\"*"
+      "suggest_next": "-> Commit both prompt and output. -> Eval: *\"Consider running {eval} to track this prompt's quality over time.\"*"
     },
     {
       "just_finished": "**Eval** - passes",

@@ -64,15 +64,15 @@ After completing any workflow, suggest the natural next step:
 | Just finished | Suggest next |
 |---|---|
 | **Scaffold** | -> Context: *"Structure is ready. Want to write `pdd/context/project.md`?"* |
-| **Init** | -> Context: *"PDD structure is ready. Run `/project:pdd-context` to fill in your context files; I'll use what I detected as a starting point."* |
+| **Init** | -> Context: *"PDD structure is ready. Run `/pdd-context` to fill in your context files; I'll use what I detected as a starting point."* |
 | **Context** | -> Research or Plan: *"Context is set. Before writing prompts, want to research the problem space or plan the implementation?"* |
 | **Research** - adopt/extend/compose | -> Help install/configure, or create a prompt adapting the solution |
 | **Research** - build | -> Plan: *"Nothing existing fits. Let's plan the implementation."* |
 | **Plan** | -> Prompts: *"Plan is set. Ready to write the first prompt? Start with Phase 1."* |
-| **Prompts** | -> Run the prompt 2 to 3 times, then -> Review: *"Run this prompt, then `/project:pdd-review` to verify and review the output."* For critical prompts, create a Level 1 eval first. |
-| **Update** | -> Re-run the prompt, then -> Review: *"Try the updated prompt and run `/project:pdd-review` on the output."* |
+| **Prompts** | -> Run the prompt 2 to 3 times, then -> Review: *"Run this prompt, then `/pdd-review` to verify and review the output."* For critical prompts, create a Level 1 eval first. |
+| **Update** | -> Re-run the prompt, then -> Review: *"Try the updated prompt and run `/pdd-review` on the output."* |
 | **Review** - issues found | -> Fix code, or -> Update if the prompt needs work |
-| **Review** - looks good | -> Commit both prompt and output. -> Eval: *"Consider running `/project:pdd-eval` to track this prompt's quality over time."* |
+| **Review** - looks good | -> Commit both prompt and output. -> Eval: *"Consider running `/pdd-eval` to track this prompt's quality over time."* |
 | **Eval** - passes | -> Level up the eval if 5 or more runs, or continue to next feature |
 | **Eval** - fails | -> Update: *"These criteria failed. Fix the prompt first."* |
 <!-- GENERATED:antigravity-workflow-transitions:end -->

@@ -1,8 +1,12 @@
+---
+description: "Track prompt quality over time with repeatable evaluation criteria."
+---
+
 # Run Prompt Evaluations
 
-This is the Claude adapter for the shared `Eval` workflow in `core/workflows/eval.md`. Keep shared workflow behavior aligned there; this file exists to preserve Claude-specific command wording and `$ARGUMENTS` handling.
-
 **User input**: $ARGUMENTS
+
+Project-type reference files are in `${CLAUDE_PLUGIN_ROOT}/core/references/`. If that folder does not exist (a manual install is not given the plugin path), read the same files from `core/references/` in the cloned pdd-skill repo, by default `.claude/skills/pdd-skill/core/references/`.
 
 ## Purpose
 
@@ -123,4 +127,4 @@ Use a compact report that includes:
 
 ## Default Next Step
 
-If the eval fails, move to `/project:pdd-update`. If it passes consistently, keep the prompt in active use.
+If the eval fails, move to `pdd-update`. If it passes consistently, keep the prompt in active use.

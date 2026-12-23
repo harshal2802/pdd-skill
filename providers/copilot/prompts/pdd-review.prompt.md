@@ -5,8 +5,6 @@ description: "Verify and review AI-generated code against PDD context, conventio
 
 # Review AI-Generated Output
 
-This is the Copilot adapter for the shared `Review` workflow in `core/workflows/review.md`. Keep shared workflow behavior aligned there; this file exists to preserve Copilot-specific frontmatter, `#file:` references, and `/pdd-*` command wording.
-
 ## Purpose
 
 Treat AI-generated output like a PR by verifying correctness, identifying regressions, and calling out missing tests or checks.

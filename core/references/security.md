@@ -2,11 +2,11 @@
 
 > **Last reviewed**: 2026-03
 
-Use this file to enrich Workflows 2, 3, and 5 for security tool development projects (scanners, fuzzers, exploit frameworks, detection engines, SIEM integrations, defensive utilities, and similar offensive or defensive security tooling).
+Use this file to enrich the Context, Prompts, and Review workflows for security tool development projects (scanners, fuzzers, exploit frameworks, detection engines, SIEM integrations, defensive utilities, and similar offensive or defensive security tooling).
 
 ---
 
-## Additional Context Questions (Workflow 2)
+## Additional Context Questions (Context workflow)
 
 Ask these after the base questions in `project.md`:
 
@@ -65,7 +65,7 @@ Ask these after the base questions in `project.md`:
 
 ---
 
-## Conventions Starter (Workflow 2)
+## Conventions Starter (Context workflow)
 
 ```markdown
 # Security / Pentesting Tool Conventions
@@ -115,7 +115,7 @@ Ask these after the base questions in `project.md`:
 
 ---
 
-## Common Feature Prompt Patterns (Workflow 3)
+## Common Feature Prompt Patterns (Prompts workflow)
 
 ### New scanner or detection rule
 
@@ -235,7 +235,7 @@ Build a detection pipeline that ingests <data source> (e.g., CloudTrail logs, ne
 
 ---
 
-## Review Checklist (Workflow 5)
+## Review Checklist (Review workflow)
 
 Apply in addition to the universal review dimensions:
 

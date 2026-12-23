@@ -1,6 +1,8 @@
-# Scaffold a PDD Project
+---
+description: "Set up a new PDD project with folders, context stubs, and starter guidance."
+---
 
-This is the Claude adapter for the shared `Scaffold` workflow in `core/workflows/scaffold.md`. Keep shared workflow behavior aligned there; this file exists to preserve Claude-specific command wording and `$ARGUMENTS` handling.
+# Scaffold a PDD Project
 
 **User input**: $ARGUMENTS
 
@@ -8,7 +10,7 @@ This is the Claude adapter for the shared `Scaffold` workflow in `core/workflows
 
 Set up a brand new PDD project structure for a project that does not have an established repo layout yet.
 
-Scaffold is for true greenfield work. It creates the PDD structure, establishes the default source layout, and prepares the repo for the first `/project:pdd-context` pass.
+Scaffold is for true greenfield work. It creates the PDD structure, establishes the default source layout, and prepares the repo for the first `pdd-context` pass.
 
 ## Use When
 
@@ -29,7 +31,7 @@ Confirm:
 - source directory name, defaulting to `src/`
 - high-level project type if already known
 
-If the user already has a populated project directory or repository, route them to `/project:pdd-init` instead.
+If the user already has a populated project directory or repository, route them to `pdd-init` instead.
 
 ## Step 2: Create The Base Structure
 
@@ -81,7 +83,7 @@ Make it clear what each major folder is for:
 
 - do not overwrite existing files silently
 - if `pdd/context/project.md` already exists, stop and confirm before replacing anything
-- if the user already has a repo or meaningful source structure, prefer `/project:pdd-init`
+- if the user already has a repo or meaningful source structure, prefer `pdd-init`
 
 ## Produces
 
@@ -93,10 +95,10 @@ Make it clear what each major folder is for:
 
 ## Edge Cases
 
-- **User already has a repo**: route to `/project:pdd-init`
+- **User already has a repo**: route to `pdd-init`
 - **User wants a non-`src` source dir**: honor it consistently
-- **User is unsure about project type**: scaffold first and refine during `/project:pdd-context`
+- **User is unsure about project type**: scaffold first and refine during `pdd-context`
 
 ## Default Next Step
 
-Move to `/project:pdd-context` and fill in `pdd/context/project.md`, `conventions.md`, and `decisions.md`.
+Move to `pdd-context` and fill in `pdd/context/project.md`, `conventions.md`, and `decisions.md`.

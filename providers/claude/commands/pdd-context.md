@@ -1,8 +1,12 @@
+---
+description: "Write or update the persistent project context files that future prompts depend on."
+---
+
 # Write PDD Context Files
 
-This is the Claude adapter for the shared `Context` workflow in `core/workflows/context.md`. Keep shared workflow behavior aligned there; this file exists to preserve Claude-specific command wording and `$ARGUMENTS` handling.
-
 **User input**: $ARGUMENTS
+
+Project-type reference files are in `${CLAUDE_PLUGIN_ROOT}/core/references/`. If that folder does not exist (a manual install is not given the plugin path), read the same files from `core/references/` in the cloned pdd-skill repo, by default `.claude/skills/pdd-skill/core/references/`.
 
 ## Purpose
 
@@ -28,26 +32,26 @@ Write or update the persistent project context layer so future prompts are groun
 
 ## Detect Project Type First
 
-Load the matching project-type reference file from `references/` to get type-specific questions, conventions, and templates. Provider adapters may translate these paths into provider-specific syntax, but the underlying reference files should stay aligned.
+Load the matching project-type reference file from `${CLAUDE_PLUGIN_ROOT}/core/references/` to get type-specific questions, conventions, and templates.
 
 | Type | Signals | Reference |
 |---|---|---|
-| Frontend / UI | React, Vue, Angular, Svelte, CSS, Tailwind | `references/frontend.md` |
-| Backend / API | Node, FastAPI, Django, Rails, REST, GraphQL, gRPC, databases | `references/backend.md` |
-| Mobile | iOS, Android, Swift, Kotlin, React Native, Flutter, Expo | `references/mobile.md` |
-| Data / ML / AI | Python, Jupyter, pandas, PyTorch, scikit-learn, pipelines | `references/data-ml.md` |
-| DevOps / Infra | Terraform, Docker, Kubernetes, CI/CD, AWS, GCP, Azure | `references/devops.md` |
-| Full-stack | Frontend + backend, Next.js, Nuxt, SvelteKit | `references/fullstack.md` + `references/frontend.md` + `references/backend.md` |
-| Library / Package | npm package, PyPI library, crate, gem, Go module, SDK | `references/library.md` (+ domain flavor if applicable) |
-| CLI / Developer Tools | CLI app, terminal tool, code generator, REPL, arg parsing, subcommands | `references/cli-devtools.md` |
-| Embedded / IoT | MCU, RTOS, bare-metal, Arduino, ESP32, STM32, Zephyr, FreeRTOS, firmware | `references/embedded-iot.md` |
-| Game Development | Unity, Unreal, Godot, Bevy, game engine, ECS, frame budget | `references/game-dev.md` |
-| Blockchain / Smart Contracts | Solidity, Vyper, Rust/Anchor, Hardhat, Foundry, EVM, Solana, DeFi | `references/blockchain.md` |
-| Security / Pentesting Tools | Scanner, fuzzer, exploit framework, SIEM, detection rules, pentest | `references/security.md` |
-| API Platform / SDK | Public API, developer platform, OpenAPI, SDK generation, rate limiting, webhooks | `references/api-platform.md` |
-| Desktop / Native GUI | Tauri, Electron, Flutter desktop, SwiftUI macOS, Qt, .NET MAUI, WPF | `references/desktop-gui.md` |
-| Compiler / Language Tooling | Compiler, interpreter, transpiler, linter, formatter, LSP server, parser, AST | `references/compiler-lang.md` |
-| Robotics / ROS | ROS, ROS2, robot, drone, autonomous vehicle, URDF, Gazebo, MoveIt, Nav2 | `references/robotics.md` |
+| Frontend / UI | React, Vue, Angular, Svelte, CSS, Tailwind | `${CLAUDE_PLUGIN_ROOT}/core/references/frontend.md` |
+| Backend / API | Node, FastAPI, Django, Rails, REST, GraphQL, gRPC, databases | `${CLAUDE_PLUGIN_ROOT}/core/references/backend.md` |
+| Mobile | iOS, Android, Swift, Kotlin, React Native, Flutter, Expo | `${CLAUDE_PLUGIN_ROOT}/core/references/mobile.md` |
+| Data / ML / AI | Python, Jupyter, pandas, PyTorch, scikit-learn, pipelines | `${CLAUDE_PLUGIN_ROOT}/core/references/data-ml.md` |
+| DevOps / Infra | Terraform, Docker, Kubernetes, CI/CD, AWS, GCP, Azure | `${CLAUDE_PLUGIN_ROOT}/core/references/devops.md` |
+| Full-stack | Frontend + backend, Next.js, Nuxt, SvelteKit | `${CLAUDE_PLUGIN_ROOT}/core/references/fullstack.md` + `${CLAUDE_PLUGIN_ROOT}/core/references/frontend.md` + `${CLAUDE_PLUGIN_ROOT}/core/references/backend.md` |
+| Library / Package | npm package, PyPI library, crate, gem, Go module, SDK | `${CLAUDE_PLUGIN_ROOT}/core/references/library.md` (+ domain flavor if applicable) |
+| CLI / Developer Tools | CLI app, terminal tool, code generator, REPL, arg parsing, subcommands | `${CLAUDE_PLUGIN_ROOT}/core/references/cli-devtools.md` |
+| Embedded / IoT | MCU, RTOS, bare-metal, Arduino, ESP32, STM32, Zephyr, FreeRTOS, firmware | `${CLAUDE_PLUGIN_ROOT}/core/references/embedded-iot.md` |
+| Game Development | Unity, Unreal, Godot, Bevy, game engine, ECS, frame budget | `${CLAUDE_PLUGIN_ROOT}/core/references/game-dev.md` |
+| Blockchain / Smart Contracts | Solidity, Vyper, Rust/Anchor, Hardhat, Foundry, EVM, Solana, DeFi | `${CLAUDE_PLUGIN_ROOT}/core/references/blockchain.md` |
+| Security / Pentesting Tools | Scanner, fuzzer, exploit framework, SIEM, detection rules, pentest | `${CLAUDE_PLUGIN_ROOT}/core/references/security.md` |
+| API Platform / SDK | Public API, developer platform, OpenAPI, SDK generation, rate limiting, webhooks | `${CLAUDE_PLUGIN_ROOT}/core/references/api-platform.md` |
+| Desktop / Native GUI | Tauri, Electron, Flutter desktop, SwiftUI macOS, Qt, .NET MAUI, WPF | `${CLAUDE_PLUGIN_ROOT}/core/references/desktop-gui.md` |
+| Compiler / Language Tooling | Compiler, interpreter, transpiler, linter, formatter, LSP server, parser, AST | `${CLAUDE_PLUGIN_ROOT}/core/references/compiler-lang.md` |
+| Robotics / ROS | ROS, ROS2, robot, drone, autonomous vehicle, URDF, Gazebo, MoveIt, Nav2 | `${CLAUDE_PLUGIN_ROOT}/core/references/robotics.md` |
 
 **Full-stack merge priority**: When `fullstack.md`, `frontend.md`, and `backend.md` are loaded together, `fullstack.md` conventions take precedence where they overlap. Fall through to the frontend or backend reference only for concerns `fullstack.md` does not address.
 
@@ -91,6 +95,9 @@ Use this as the shared base template:
 - Framework:
 - Database:
 - Deployment:
+
+## Source directory
+<where the project's code lives, for example `src/`>
 
 ## What good output looks like
 <quality bar, style expectations, standards>
@@ -139,4 +146,4 @@ Record important architectural decisions using a durable format:
 
 ## Default Next Step
 
-For simple work, move to `/project:pdd-prompts`. For higher-risk or ambiguous work, move to `/project:pdd-research` or `/project:pdd-plan`. Provider adapters should suggest the provider-specific command or workflow name that matches that transition.
+For simple work, move to `pdd-prompts`. For higher-risk or ambiguous work, move to `pdd-research` or `pdd-plan`.

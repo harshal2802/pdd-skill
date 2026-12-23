@@ -2,11 +2,11 @@
 
 > **Last reviewed**: 2026-03
 
-Use this file to enrich Workflows 2, 3, and 5 for command-line tools and developer utilities (standalone CLIs, multi-subcommand tools, REPL shells, code generators, and similar programs invoked from a terminal).
+Use this file to enrich the Context, Prompts, and Review workflows for command-line tools and developer utilities (standalone CLIs, multi-subcommand tools, REPL shells, code generators, and similar programs invoked from a terminal).
 
 ---
 
-## Additional Context Questions (Workflow 2)
+## Additional Context Questions (Context workflow)
 
 Ask these after the base questions in `project.md`:
 
@@ -56,7 +56,7 @@ Ask these after the base questions in `project.md`:
 
 ---
 
-## Conventions Starter (Workflow 2)
+## Conventions Starter (Context workflow)
 
 ```markdown
 # CLI Conventions
@@ -103,7 +103,7 @@ Ask these after the base questions in `project.md`:
 
 ---
 
-## Common Feature Prompt Patterns (Workflow 3)
+## Common Feature Prompt Patterns (Prompts workflow)
 
 ### New subcommand
 
@@ -193,7 +193,7 @@ Add --json flag (and/or --format=json|table|csv) to `<tool> <subcommand>` so out
 
 ---
 
-## Review Checklist (Workflow 5)
+## Review Checklist (Review workflow)
 
 Apply in addition to the universal review dimensions:
 

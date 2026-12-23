@@ -5,8 +5,6 @@ description: "Initialize PDD in an existing project — detect stack, create pdd
 
 # Initialize PDD in an Existing Project
 
-This is the Copilot adapter for the shared `Init` workflow in `core/workflows/init.md`. Keep shared workflow behavior aligned there; this file exists to preserve Copilot-specific frontmatter, `#file:` references, and `/pdd-*` command wording.
-
 ## Purpose
 
 Add PDD structure to an existing repository without pretending the project is starting fresh.

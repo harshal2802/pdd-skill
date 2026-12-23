@@ -5,8 +5,6 @@ description: "Generate a well-structured PDD feature prompt"
 
 # Generate a Feature Prompt
 
-This is the Copilot adapter for the shared `Prompts` workflow in `core/workflows/prompts.md`. Keep shared workflow behavior aligned there; this file exists to preserve Copilot-specific frontmatter, `#file:` references, and `/pdd-*` command wording.
-
 ## Purpose
 
 Create focused, versionable prompt artifacts that ask the AI to do one job well.
@@ -77,12 +75,16 @@ Use a structure like:
 <what should be returned>
 
 ## Constraints
-- <constraint>
+- <constraint, with its reason when the reason is not obvious>
 
-## Examples (optional but recommended)
-Input: <example>
-Output: <example>
+## Done when
+- <tests, commands, or checks that show the output works>
+
+## Examples (optional)
+<only when the output format is hard to describe: two or three varied examples, marked as illustrative>
 ```
+
+Add examples only for format-sensitive output. A single example tends to be copied closely, so prefer a clear description, and when examples are needed give a few that differ from each other.
 
 Save prompts under `pdd/prompts/features/<area>/`, `pdd/prompts/templates/`, or `pdd/prompts/experiments/` depending on maturity and reuse.
 

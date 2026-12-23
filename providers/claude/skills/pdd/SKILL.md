@@ -35,17 +35,17 @@ This skill turns Claude into a PDD partner — helping users structure, operate,
 <!-- GENERATED:claude-routing-table:start -->
 | If the user says... | Use workflow |
 |---|---|
-| "Start a new PDD project", "Set up folder structure", "How do I get started?" | -> **Scaffold**: run `/project:pdd-scaffold` |
-| "Add PDD to my project", "Initialize PDD here", "Set up PDD in this repo" | -> **Init**: run `/project:pdd-init` |
-| "Help me write my project.md", "What should my context file say?" | -> **Context**: run `/project:pdd-context` |
-| "Is there a library for this?", "Does something already do this?", "What should I build?", "Help me think through this", "I'm not sure what approach to take" | -> **Research**: run `/project:pdd-research` |
-| "Plan this feature", "How should I break this down?" | -> **Plan**: run `/project:pdd-plan` |
-| "Write a prompt for this feature", "Help me prompt this" | -> **Prompts**: run `/project:pdd-prompts` |
-| "This prompt isn't working", "Can you improve this prompt?" | -> **Update**: run `/project:pdd-update` |
-| "Check this code", "Run the quality checks", "Is this ready to commit?", "Review this output", pastes code without instructions | -> **Review**: run `/project:pdd-review` |
-| "How is my prompt performing?", "Run the eval", "Track prompt quality" | -> **Eval**: run `/project:pdd-eval` |
-| "What's set up?", "What's missing?", "Show me the project health" | -> **Status**: run `/project:pdd-status` |
-| "What commands are there?", "Help me with PDD", "What can you do?", "How does PDD work?" | -> **Help**: run `/project:pdd-help` |
+| "Start a new PDD project", "Set up folder structure", "How do I get started?" | -> **Scaffold**: run `pdd-scaffold` |
+| "Add PDD to my project", "Initialize PDD here", "Set up PDD in this repo" | -> **Init**: run `pdd-init` |
+| "Help me write my project.md", "What should my context file say?" | -> **Context**: run `pdd-context` |
+| "Is there a library for this?", "Does something already do this?", "What should I build?", "Help me think through this", "I'm not sure what approach to take" | -> **Research**: run `pdd-research` |
+| "Plan this feature", "How should I break this down?" | -> **Plan**: run `pdd-plan` |
+| "Write a prompt for this feature", "Help me prompt this" | -> **Prompts**: run `pdd-prompts` |
+| "This prompt isn't working", "Can you improve this prompt?" | -> **Update**: run `pdd-update` |
+| "Check this code", "Run the quality checks", "Is this ready to commit?", "Review this output", pastes code without instructions | -> **Review**: run `pdd-review` |
+| "How is my prompt performing?", "Run the eval", "Track prompt quality" | -> **Eval**: run `pdd-eval` |
+| "What's set up?", "What's missing?", "Show me the project health" | -> **Status**: run `pdd-status` |
+| "What commands are there?", "Help me with PDD", "What can you do?", "How does PDD work?" | -> **Help**: run `pdd-help` |
 <!-- GENERATED:claude-routing-table:end -->
 | Vague or unclear | → Ask: *"Are you starting a new project, working on a feature prompt, or reviewing something the AI generated?"* |
 
@@ -53,7 +53,7 @@ This skill turns Claude into a PDD partner — helping users structure, operate,
 
 ### Returning to an existing PDD project
 
-When context files already exist, check freshness first: *"Has anything changed since your context files were last updated?"* If yes → run `/project:pdd-context` before proceeding.
+When context files already exist, check freshness first: *"Has anything changed since your context files were last updated?"* If yes → run `pdd-context` before proceeding.
 
 ### Workflow transitions
 
@@ -63,15 +63,15 @@ After completing any workflow, suggest the natural next step:
 | Just finished | Suggest next |
 |---|---|
 | **Scaffold** | -> Context: *"Structure is ready. Want to write `pdd/context/project.md`?"* |
-| **Init** | -> Context: *"PDD structure is ready. Run `/project:pdd-context` to fill in your context files; I'll use what I detected as a starting point."* |
+| **Init** | -> Context: *"PDD structure is ready. Run `pdd-context` to fill in your context files; I'll use what I detected as a starting point."* |
 | **Context** | -> Research or Plan: *"Context is set. Before writing prompts, want to research the problem space or plan the implementation?"* |
 | **Research** - adopt/extend/compose | -> Help install/configure, or create a prompt adapting the solution |
 | **Research** - build | -> Plan: *"Nothing existing fits. Let's plan the implementation."* |
 | **Plan** | -> Prompts: *"Plan is set. Ready to write the first prompt? Start with Phase 1."* |
-| **Prompts** | -> Run the prompt 2 to 3 times, then -> Review: *"Run this prompt, then `/project:pdd-review` to verify and review the output."* For critical prompts, create a Level 1 eval first. |
-| **Update** | -> Re-run the prompt, then -> Review: *"Try the updated prompt and run `/project:pdd-review` on the output."* |
+| **Prompts** | -> Run the prompt 2 to 3 times, then -> Review: *"Run this prompt, then `pdd-review` to verify and review the output."* For critical prompts, create a Level 1 eval first. |
+| **Update** | -> Re-run the prompt, then -> Review: *"Try the updated prompt and run `pdd-review` on the output."* |
 | **Review** - issues found | -> Fix code, or -> Update if the prompt needs work |
-| **Review** - looks good | -> Commit both prompt and output. -> Eval: *"Consider running `/project:pdd-eval` to track this prompt's quality over time."* |
+| **Review** - looks good | -> Commit both prompt and output. -> Eval: *"Consider running `pdd-eval` to track this prompt's quality over time."* |
 | **Eval** - passes | -> Level up the eval if 5 or more runs, or continue to next feature |
 | **Eval** - fails | -> Update: *"These criteria failed. Fix the prompt first."* |
 <!-- GENERATED:claude-workflow-transitions:end -->

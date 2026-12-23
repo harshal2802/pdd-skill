@@ -25,7 +25,7 @@ Your `pdd/context/` files are loaded at the start of every significant session. 
 
 **Split rather than grow.** Instead of one sprawling `conventions.md`, keep it focused on what applies broadly. Move domain-specific conventions into prompts that need them.
 
-**Audit periodically.** When you run `/project:pdd-status` or review your `pdd/` directory, ask: *is everything here still pulling its weight?*
+**Audit periodically.** When you run `/pdd-status` or review your `pdd/` directory, ask: *is everything here still pulling its weight?*
 
 ---
 
@@ -67,7 +67,7 @@ If your tool supports different models for sub-tasks (e.g., subagents), use the 
 
 ## Review Efficiency
 
-The PDD Review workflow (`/project:pdd-review`) reads generated code and runs checks. To keep this efficient:
+The PDD Review workflow (`/pdd-review`) reads generated code and runs checks. To keep this efficient:
 
 **Review incrementally.** Review each prompt's output before moving to the next, rather than batching a full feature's output into one massive review session.
 
